@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thibault Lapeyre – Cybersécurité</title>
+
+<style>
+:root {
+  --bg: #0b0c0f;
+  --panel: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* BACKGROUND GRID */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 75%);
+  z-index: -2;
+}
+
+/* PARTICLES */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+section {
+  padding: 120px 8vw;
+}
+
+/* FADE-IN SECTIONS ET CARDS */
+section:not(.hero), .card {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+section.visible, .card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 3rem;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin: 14px auto 0;
+  opacity: 0.6;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: auto;
+  padding: 4px;
+  background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.badge {
+  display: inline-block;
+  margin: 1.2rem 0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  margin: 0;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 1.5rem auto;
+  color: var(--muted);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: white;
+  color: black;
+}
+
+/* CARDS */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+/* FOOTER */
+footer {
+  padding: 3rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="avatar">
+      <img src="https://cdn.discordapp.com/avatars/1332705661204692994/fcdafbb59a0894be85d50f8a6d81ef5b.webp?size=1024" alt="Avatar">
+    </div>
+
+    <div class="badge"> Spécialiste en bot</div>
+
+    <h1>! Sinz</h1>
+    <p>Sécurité · protection · confiance</p>
+
+    <div class="buttons">
+      <button class="btn primary">Me contacter</button>
+      <button class="btn">En savoir plus</button>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section>
+  <h2>À propos</h2>
+
+  <div class="grid grid-2">
+    <div>
+      <p>
+        Passionné par la cybersécurité, je protège les systèmes d’information
+        contre les menaces modernes. J’accompagne les entreprises dans la
+        sécurisation de leurs infrastructures critiques avec rigueur.
+      </p>
+    </div>
+
+    <div class="grid grid-1">
+      <div class="card">☁️ Haute disponibilité – Multi-cloud, SLA 99.9%</div>
+      <div class="card">📊 Monitoring temps réel – Supervision 24/7</div>
+      <div class="card">📜 Conformité & standards – ISO 27001, RGPD, SOC 2</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCES -->
+<section>
+  <h2>Compétences</h2>
+  <div class="grid grid-3">
+    <div class="card">Pentest & Red Team</div>
+    <div class="card">Sécurité Cloud</div>
+    <div class="card">Cryptographie</div>
+    <div class="card">Incident Response</div>
+    <div class="card">Zero Trust</div>
+    <div class="card">DevSecOps</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section>
+  <h2>Services</h2>
+  <div class="grid grid-3">
+    <div class="card">Audit de sécurité</div>
+    <div class="card">Tests d’intrusion</div>
+    <div class="card">Conseil & accompagnement</div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section>
+  <h2>Projets</h2>
+  <div class="grid grid-2">
+    <div class="card">KataBump – PaaS sécurisé</div>
+    <div class="card">eHeberg – Cloud souverain</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Contact</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      📧 contact@thbl.fr<br>
+      💬 Discord<br>
+      🐙 GitHub
+    </div>
+    <div class="card">
+      Disponible pour missions, audits et consulting cybersécurité.
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 — Thibault Lapeyre
+</footer>
+
+<script>
+/* PARTICLES */
+const c = document.getElementById("particles");
+const ctx = c.getContext("2d");
+
+function resize() {
+  c.width = innerWidth;
+  c.height = innerHeight;
+}
+resize();
+addEventListener("resize", resize);
+
+const dots = Array.from({length: 80}, () => ({
+  x: Math.random()*c.width,
+  y: Math.random()*c.height,
+  r: Math.random()*1.5+0.5,
+  v: Math.random()*0.3+0.05
+}));
+
+function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.fillStyle="rgba(255,255,255,.5)";
+  dots.forEach(d=>{
+    d.y+=d.v;
+    if(d.y>c.height) d.y=0;
+    ctx.beginPath();
+    ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* SCROLL ANIMATION */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+// Appliquer fade-in à toutes les sections sauf hero et toutes les cards
+document.querySelectorAll('section:not(.hero), .card').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
